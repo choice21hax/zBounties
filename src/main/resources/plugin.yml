@@ -1,0 +1,149 @@
+name: zBounties
+version: '${project.version}'
+main: site.choice21.zbounties.zBounties
+api-version: 1.13
+authors: [ choice21 ]
+description: kill...
+folia-supported: true
+softdepend:
+  - PlaceholderAPI
+  - HeadDataBase
+  - Vault
+  - LiteBans
+  - SkinsRestorer
+  - BetterTeams
+  - Towny
+  - Geyser-Spigot
+  - floodgate
+  - Kingdoms
+  - Lands
+  - WorldGuard
+  - Factions
+  - Essentials
+  - MythicLib
+  - Duels
+  - SimpleClans
+  - packetevents
+  - Skript
+commands:
+  zBounties:
+    description: Use all of the bounty commands.
+  zBountiesadmin:
+    description: Open the GUI for other people.
+    aliases:
+      - bountyadmin
+permissions:
+  zBounties.admin:
+    default: op
+    description: Remove or edit bounties.
+    children: [zBounties.cleanEntities]
+  zBounties.cleanentities:
+    default: op
+    description: Use the command /bounty cleanEntities (radius)
+  zBounties.set:
+    default: true
+    description: Set bounties.
+  zBounties.view:
+    default: true
+    description: View bounties and the bounty GUI.
+  zBounties.stats:
+    default: true
+    description: View your player stats and the leaderboard.
+  zBounties.buyown:
+    default: true
+    description: Buy your own bounty.
+  zBounties.immune:
+    default: false
+    description: Immune to having bounties set on them.
+  zBounties.buyimmunity:
+    default: true
+    description: Buy immunity.
+  zBounties.removeimmunity:
+    default: true
+    description: Remove own immunity.
+  zBounties.tracker:
+    default: true
+    description: Use a bounty tracker.
+  # These tracker and poster perms override the settings in display.yml
+  zBounties.spawntracker:
+    default: false
+    description: Spawn in a bounty tracker.
+  zBounties.writeemptytracker:
+    default: false
+    description: Write a bounty into an empty tracker.
+  zBounties.washtracker:
+    default: false
+    description: Wash a bounty tracker.
+  zBounties.crafttracker:
+    default: false
+    description: Craft a bounty tracker.
+  zBounties.postertracking:
+    default: false
+    description: Click on a poster with an empty tracker to track it.
+  zBounties.spawnposter:
+    default: false
+    description: Spawn in a bounty poster.
+  zBounties.washposter:
+    default: false
+    description: Wash a bounty poster.
+  zBounties.craftposter:
+    default: false
+    description: Craft a bounty poster.
+  zBounties.writeposter:
+    default: false
+    description: Write a bounty poster to an empty map.
+  zBounties.whitelist:
+    default: true
+    description: Whitelist players to claim your bounty.
+  zBounties.basic:
+    default: true
+    description: Use help, tutorial, and broadcast commands.
+    children:
+      zBounties.basic.tutorial: true
+  zBounties.basic.tutorial:
+    default: true
+    description: Use the tutorial command.
+  zBounties.removeset:
+    default: false
+    description: Remove bounties you set.
+  zBounties.challenges:
+    default: true
+    description: View bounty challenges.
+  zBounties.player:
+    description: All the basic player permissions.
+    children:
+      - zBounties.set
+      - zBounties.view
+      - zBounties.buyown
+      - zBounties.buyimmunity
+      - zBounties.removeimmunity
+      - zBounties.tracker
+      - zBounties.whitelist
+      - zBounties.basic
+      - zBounties.challenges
+      - zBounties.stats
+  zBounties.immunity.murder:
+    default: false
+    description: Immune to murder auto-bounties.
+  zBounties.immunity.random:
+    default: false
+    description: Immune to random auto-bounties.
+  zBounties.immunity.timed:
+    default: false
+    description: Immune to timed auto-bounties.
+  zBounties.hunt:
+    default: true
+    description: Allow players to use the bounty hunt feature.
+    children:
+      - zBounties.hunt.start
+      - zBounties.hunt.participate
+  zBounties.hunt.start:
+    default: true
+    description: Start a bounty hunt.
+  zBounties.hunt.participate:
+    default: true
+    description: Join or leave a bounty hunt.
+libraries:
+  - com.mysql:mysql-connector-j:9.4.0
+  - io.lettuce:lettuce-core:7.0.0.RELEASE
+
